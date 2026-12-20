@@ -76,7 +76,7 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
     path=os.path.join(OUT,filename); img.save(path); print(path)
 
 # Generador de cobble / lava
-poster('generador_cobble.png','GENERADOR DE COBBLE','Agua + lava = cobble para construir',
+poster('generador_cobble.png','GENERADOR DE COBBLE','Inicio · Fácil · Skyblock esencial / Survival opcional',
 ['#######','#~~P LL#'.replace(' ',''),'#~~P LL#'.replace(' ',''),'#~~P LL#'.replace(' ',''),'###.###'],
 'Azul agua · Gris cobble · Naranja lava · Verde donde te paras',
 'CÓMO FUNCIONA',[('water','El agua corre\npor su canal'),('lava','La lava baja\npor el otro lado'),('cobble','Se forma cobble\nen el centro'),('wood','Picas desde el\npunto seguro'),('hole','No te pongas\nsobre la lava')],
@@ -85,14 +85,14 @@ poster('generador_cobble.png','GENERADOR DE COBBLE','Agua + lava = cobble para c
 
 # Spawner de vacas
 grid=['###########','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','#~~~XXX~~~#','#~~~X@X~~~#','#~~~XXX~~~#','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','###########']
-poster('spawner_vacas.png','SPAWNER DE VACAS','Cuarto cerrado pegado a tu base',grid,
+poster('spawner_vacas.png','SPAWNER DE VACAS','Medio juego · Media · Skyblock y Survival (spawner fijo)',grid,
 'Esquinas piso · Agua empuja al centro · Negro hueco','CORTE / USO',[('spawner','Spawner en alto\nal centro'),('water','El agua empuja\nlas vacas'),('hole','Caen al punto\nde golpeo'),('wood','Puerta o losa\npara pegar seguro'),('cobble','Cuarto oscuro\ny cerrado')],
 [('cobble','Cobble','8-10 stacks','cuarto 11×11'),('water','Cubetas de agua','4','canales al centro'),('wood','Puerta / valla','1-2','acceso seguro'),('stone','Losas','8','punto de golpeo'),('spawner','Spawner','1','el de vacas')],
 'Déjalo cerca de la base:\nsolo trabaja si estás cerca.',side_grid=['  @  ','     ','P~~~P','##X##','  X  ',' M M '],side_caption='Corte de lado:\nspawner en alto, agua\nen el piso, hueco al\ncentro y abajo el\npunto de golpeo.')
 
 # Caña de azúcar
 grid=['###########','#PPPPPPPPP#','#CCCCCCCCC#','#~~~~~~~~~#','#CCCCCCCCC#','#PPPPPPPPP#','###########']
-poster('granja_cana.png','GRANJA DE CAÑA','Filas junto al agua, cosecha manual al inicio',grid,
+poster('granja_cana.png','GRANJA DE CAÑA','Inicio · Fácil · Skyblock y Survival',grid,
 'Verde caña sobre arena · Azul agua al centro','CÓMO SE COSECHA',[('cane','Crece 3 de alto\njunto al agua'),('sand','Arena o tierra\nbajo cada caña'),('water','Un canal riega\nlas dos filas'),('wood','Cosecha dejando\n1 bloque abajo'),('cobble','Borde para que\nno caiga al vacío')],
 [('cane','Caña de azúcar','18','para empezar'),('sand','Arena / tierra','18','una por caña'),('water','Cubeta de agua','1','fuente al centro'),('cobble','Cobble','1 stack','borde y piso'),('wood','Cofre','1','guardar cosecha')],
 'No rompas el bloque\nde abajo al cosechar.',side_grid=['C   C','C   C','C   C','S ~ S','#####'],side_caption='Corte de lado:\ncaña de 3 de alto\nsobre arena y agua\na nivel de la arena.\nCosecha los 2 de arriba.')
@@ -109,14 +109,14 @@ for r in range(9):
         elif c<4:row+='V'
         else:row+='W'
     grid.append(row)
-poster('granja_cultivos.png','GRANJA DE CULTIVOS','7×7 de cultivos, 9×9 con borde',grid,
+poster('granja_cultivos.png','GRANJA DE CULTIVOS','Inicio · Fácil · Skyblock y Survival · 7×7, borde 9×9',grid,
 'Amarillo trigo · Verde cultivos · Azul agua','CÓMO FUNCIONA',[('water','El agua central\nriega 4 bloques'),('farmland','Tierra arada\ncon azada'),('wheat','Trigo, papa,\nzanahoria, etc.'),('wood','Luz para crecer\nde noche'),('cobble','Borde contra\ncaídas y mobs')],
 [('dirt','Tierra','48','para arar'),('water','Cubeta de agua','1','centro del 7×7'),('wheat','Semillas / cultivos','48','según lo que siembres'),('wood','Antorchas','4','luz en esquinas'),('cobble','Cobble','1 stack','borde del cuadro')],
 'Una sola agua alcanza\npara todo el 7×7.',side_grid=['W V W','F~F~F','#####'],side_caption='Corte de lado:\ncultivo de 1 de alto\nsobre tierra arada y\nagua a ese mismo nivel,\nal centro del 7×7.')
 
 # Cactus automática
 grid=['#########','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','#~~~~~~~#','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','####X####']
-poster('granja_cactus.png','GRANJA DE CACTUS','Automática: se cosecha sola',grid,
+poster('granja_cactus.png','GRANJA DE CACTUS','Más adelante · Media · Automática · Skyblock y Survival',grid,
 'Verde cactus · Arena · Vidrio · Agua','CÓMO FUNCIONA',[('cactus','El cactus crece\nhacia arriba'),('glass','Vidrio o valla\nlo rompe al crecer'),('water','Cae al canal\ny corre al centro'),('hole','Salida a tolva\ny cofre'),('sand','Cada cactus va\nsobre arena')],
 [('cactus','Cactus','12','para empezar'),('sand','Arena','12','una por cactus'),('glass','Vidrio / vallas','12','brazos rompedores'),('water','Cubeta de agua','1','canal de recolección'),('cobble','Cobble','2 stacks','torre y bordes')],
 'Es para después:\nprimero mobs y spawners.',side_grid=[' G K ','   K ',' G K ','  S  ','~~~~~','  X  '],side_caption='Corte de lado:\nel vidrio rompe el\ncactus cuando crece,\ncae al agua y corre\na la tolva.')

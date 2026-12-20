@@ -19,7 +19,7 @@ for _ in range(900):
     x,y=rng.randrange(W),rng.randrange(H); c=rng.choice([(31,37,45),(20,24,30),(38,45,54)])
     d.rectangle([x,y,x+5,y+5],fill=c)
 d.text((55,35),'GRANJA DE MOBS',font=font(54,True),fill=(245,245,245),stroke_width=2,stroke_fill=(0,0,0))
-d.text((58,102),'Plano visual  •  DiosesMC Skyblock  •  1 tolva',font=font(25),fill=(170,220,255))
+d.text((58,102),'Medio juego  •  Media-alta  •  Skyblock y Survival  •  1 tolva',font=font(25),fill=(170,220,255))
 
 def cobble(x,y,s,seed=0,base=(116,116,116)):
     r=random.Random(seed)
