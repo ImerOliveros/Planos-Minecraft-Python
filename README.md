@@ -19,4 +19,4 @@ Las imágenes se generan junto a los archivos `.py`. La granja de mobs genera `g
 
 ## Estado
 
-Versión inicial. Los planos se irán revisando y perfeccionando: vistas más claras, cortes de lado y materiales más exactos.
+Las demás granjas ya traen corte de lado dibujado bloque por bloque. Los planos se seguirán revisando y perfeccionando: vistas más claras y materiales más exactos.

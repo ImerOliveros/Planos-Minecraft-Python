@@ -36,7 +36,7 @@ def block(d,x,y,s,kind,seed=0):
     elif kind=='wood':
         for i in range(1,4):d.line([x+i*s//4,y,x+i*s//4,y+s],fill=(92,58,28),width=2)
 
-def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,note):
+def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,note,side_grid=None,side_caption=''):
     W,H=1500,980; img=Image.new('RGB',(W,H),(24,28,34)); d=ImageDraw.Draw(img,'RGBA'); rng=random.Random(4)
     for _ in range(700):
         x,y=rng.randrange(W),rng.randrange(H); d.rectangle([x,y,x+5,y+5],fill=rng.choice([(31,37,45),(20,24,30),(38,45,54)]))
@@ -52,11 +52,19 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
     # corte / funcionamiento
     d.rounded_rectangle([730,145,1045,875],radius=18,fill=(13,17,22),outline=(90,105,120),width=3)
     d.text((755,160),side_title,font=font(27,True),fill=(255,255,255))
-    y=225
-    for kind,text in side_lines:
-        if kind: block(d,760,y,54,kind,y)
-        d.multiline_text((830,y+2),text,font=font(21),fill=(230,235,240),spacing=4)
-        y+=112
+    if side_grid:
+        sr=len(side_grid); sc=max(len(r) for r in side_grid); st=min(46,260//sc,430//sr)
+        sx=745+(285-sc*st)//2; sy=215
+        for r,row in enumerate(side_grid):
+            for c,ch in enumerate(row):
+                if ch!=' ': block(d,sx+c*st,sy+r*st,st,mp.get(ch,'stone'),900+r*31+c)
+        d.multiline_text((755,sy+sr*st+18),side_caption,font=font(21),fill=(230,235,240),spacing=5)
+    else:
+        y=225
+        for kind,text in side_lines:
+            if kind: block(d,760,y,54,kind,y)
+            d.multiline_text((830,y+2),text,font=font(21),fill=(230,235,240),spacing=4)
+            y+=112
     # materiales
     d.rounded_rectangle([1075,145,1465,875],radius=18,fill=(245,240,225),outline=(90,105,120),width=3)
     d.text((1105,165),'MATERIALES',font=font(34,True),fill=(35,35,35)); y=225
@@ -73,30 +81,21 @@ poster('generador_cobble.png','GENERADOR DE COBBLE','Agua + lava = cobble para c
 'Azul agua · Gris cobble · Naranja lava',
 'CÓMO FUNCIONA',[('water','El agua corre\npor su canal'),('lava','La lava baja\npor el otro lado'),('cobble','Se forma cobble\nen el centro'),('wood','Picas desde el\npunto seguro'),('hole','No te pongas\nsobre la lava')],
 [('cobble','Cobble','1 stack','para la estructura'),('water','Cubeta de agua','1','fuente del canal'),('lava','Cubeta de lava','1','la de tu granja'),('wood','Carteles / losas','4','separan los flujos'),('stone','Pico','1','mejor con Eficiencia')],
-'Primero asegura el agua.\nLa lava va al final.')
+'Primero asegura el agua.\nLa lava va al final.',side_grid=['#~PL#','#~PL#','#~PL#','#####'],side_caption='Corte de lado:\nagua | cobble | lava.\nPicas el cobble del\ncentro y se vuelve\na formar.')
 
 # Spawner de vacas
-grid=[]
-for r in range(11):
-    row=''
-    for c in range(11):
-        if r in(0,10) or c in(0,10):row+='#'
-        elif r==5 and c==5:row+='@'
-        elif r in(5,) or c in(5,):row+='~'
-        elif r in(4,6) and c in(4,6):row+='X'
-        else:row+='P'
-    grid.append(row)
+grid=['###########','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','#~~~XXX~~~#','#~~~X@X~~~#','#~~~XXX~~~#','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','###########']
 poster('spawner_vacas.png','SPAWNER DE VACAS','Cuarto cerrado pegado a tu base',grid,
-'Gris piso · Azul agua · Centro spawner','CORTE / USO',[('spawner','Spawner en alto\nal centro'),('water','El agua empuja\nlas vacas'),('hole','Caen al punto\nde golpeo'),('wood','Puerta o losa\npara pegar seguro'),('cobble','Cuarto oscuro\ny cerrado')],
+'Esquinas piso · Agua empuja al centro · Negro hueco','CORTE / USO',[('spawner','Spawner en alto\nal centro'),('water','El agua empuja\nlas vacas'),('hole','Caen al punto\nde golpeo'),('wood','Puerta o losa\npara pegar seguro'),('cobble','Cuarto oscuro\ny cerrado')],
 [('cobble','Cobble','8-10 stacks','cuarto 11×11'),('water','Cubetas de agua','4','canales al centro'),('wood','Puerta / valla','1-2','acceso seguro'),('stone','Losas','8','punto de golpeo'),('spawner','Spawner','1','el de vacas')],
-'Déjalo cerca de la base:\nsolo trabaja si estás cerca.')
+'Déjalo cerca de la base:\nsolo trabaja si estás cerca.',side_grid=['  @  ','     ','P~~~P','##X##','  X  ',' M M '],side_caption='Corte de lado:\nspawner en alto, agua\nen el piso, hueco al\ncentro y abajo el\npunto de golpeo.')
 
 # Caña de azúcar
 grid=['###########','#PPPPPPPPP#','#CCCCCCCCC#','#~~~~~~~~~#','#CCCCCCCCC#','#PPPPPPPPP#','###########']
 poster('granja_cana.png','GRANJA DE CAÑA','Filas junto al agua, cosecha manual al inicio',grid,
 'Verde caña · Arena · Azul agua','CÓMO SE COSECHA',[('cane','Crece 3 de alto\njunto al agua'),('sand','Arena o tierra\nbajo cada caña'),('water','Un canal riega\nlas dos filas'),('wood','Cosecha dejando\n1 bloque abajo'),('cobble','Borde para que\nno caiga al vacío')],
 [('cane','Caña de azúcar','18','para empezar'),('sand','Arena / tierra','18','una por caña'),('water','Cubeta de agua','1','canal central'),('cobble','Cobble','1 stack','borde y piso'),('wood','Cofre','1','guardar cosecha')],
-'No rompas el bloque\nde abajo al cosechar.')
+'No rompas el bloque\nde abajo al cosechar.',side_grid=['C ~ C','C ~ C','C ~ C','S~S~S','#####'],side_caption='Corte de lado:\ncaña de 3 de alto\nsobre arena, pegada\nal agua. Cosecha los\n2 de arriba.')
 
 # Cultivos
 grid=[]
@@ -113,11 +112,11 @@ for r in range(9):
 poster('granja_cultivos.png','GRANJA DE CULTIVOS','9×9 con agua al centro',grid,
 'Amarillo trigo · Verde cultivos · Azul agua','CÓMO FUNCIONA',[('water','El agua central\nriega 4 bloques'),('farmland','Tierra arada\ncon azada'),('wheat','Trigo, papa,\nzanahoria, etc.'),('wood','Luz para crecer\nde noche'),('cobble','Borde contra\ncaídas y mobs')],
 [('dirt','Tierra','48','para arar'),('water','Cubeta de agua','1','centro 9×9'),('wheat','Semillas / cultivos','48','según lo que siembres'),('wood','Antorchas','4','luz en esquinas'),('cobble','Cobble','1 stack','borde del cuadro')],
-'Una sola agua alcanza\npara todo el 9×9.')
+'Una sola agua alcanza\npara todo el 9×9.',side_grid=['W V W','W~V~W','FFFFF','#####'],side_caption='Corte de lado:\ncultivos sobre tierra\narada, agua al centro\nriega 4 bloques para\ncada lado.')
 
 # Cactus automática
 grid=['#########','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','#~~~~~~~#','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','####X####']
 poster('granja_cactus.png','GRANJA DE CACTUS','Automática: se cosecha sola',grid,
 'Verde cactus · Arena · Vidrio · Agua','CÓMO FUNCIONA',[('cactus','El cactus crece\nhacia arriba'),('glass','Vidrio o valla\nlo rompe al crecer'),('water','Cae al canal\ny corre al centro'),('hole','Salida a tolva\ny cofre'),('sand','Cada cactus va\nsobre arena')],
 [('cactus','Cactus','12','para empezar'),('sand','Arena','12','una por cactus'),('glass','Vidrio / vallas','12','brazos rompedores'),('water','Cubeta de agua','1','canal de recolección'),('cobble','Cobble','2 stacks','torre y bordes')],
-'Es para después:\nprimero mobs y spawners.')
+'Es para después:\nprimero mobs y spawners.',side_grid=[' G K ','   K ',' G K ','   K ','  S  ','~~~~~','  X  '],side_caption='Corte de lado:\nel vidrio rompe el\ncactus cuando crece,\ncae al agua y corre\na la tolva.')
