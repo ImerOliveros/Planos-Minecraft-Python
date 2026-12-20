@@ -51,7 +51,7 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
     d.rounded_rectangle([55,818,680,862],radius=10,fill=(35,45,58)); d.text((72,829),legend,font=font(19),fill=(235,240,245))
     # corte / funcionamiento
     d.rounded_rectangle([730,145,1045,875],radius=18,fill=(13,17,22),outline=(90,105,120),width=3)
-    d.text((755,160),side_title,font=font(27,True),fill=(255,255,255))
+    d.text((755,160),side_title,font=font(23 if len(side_title)>14 else 27,True),fill=(255,255,255))
     if side_grid:
         sr=len(side_grid); sc=max(len(r) for r in side_grid); st=min(46,260//sc,430//sr)
         sx=745+(285-sc*st)//2; sy=215
@@ -78,7 +78,7 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
 # Generador de cobble / lava
 poster('generador_cobble.png','GENERADOR DE COBBLE','Agua + lava = cobble para construir',
 ['#######','#~~P LL#'.replace(' ',''),'#~~P LL#'.replace(' ',''),'#~~P LL#'.replace(' ',''),'###.###'],
-'Azul agua · Gris cobble · Naranja lava',
+'Azul agua · Gris cobble · Naranja lava · Verde donde te paras',
 'CÓMO FUNCIONA',[('water','El agua corre\npor su canal'),('lava','La lava baja\npor el otro lado'),('cobble','Se forma cobble\nen el centro'),('wood','Picas desde el\npunto seguro'),('hole','No te pongas\nsobre la lava')],
 [('cobble','Cobble','1 stack','para la estructura'),('water','Cubeta de agua','1','fuente del canal'),('lava','Cubeta de lava','1','la de tu granja'),('wood','Carteles / losas','4','separan los flujos'),('stone','Pico','1','mejor con Eficiencia')],
 'Primero asegura el agua.\nLa lava va al final.',side_grid=['#~PL#','#~PL#','#~PL#','#####'],side_caption='Corte de lado:\nagua | cobble | lava.\nPicas el cobble del\ncentro y se vuelve\na formar.')
@@ -93,9 +93,9 @@ poster('spawner_vacas.png','SPAWNER DE VACAS','Cuarto cerrado pegado a tu base',
 # Caña de azúcar
 grid=['###########','#PPPPPPPPP#','#CCCCCCCCC#','#~~~~~~~~~#','#CCCCCCCCC#','#PPPPPPPPP#','###########']
 poster('granja_cana.png','GRANJA DE CAÑA','Filas junto al agua, cosecha manual al inicio',grid,
-'Verde caña · Arena · Azul agua','CÓMO SE COSECHA',[('cane','Crece 3 de alto\njunto al agua'),('sand','Arena o tierra\nbajo cada caña'),('water','Un canal riega\nlas dos filas'),('wood','Cosecha dejando\n1 bloque abajo'),('cobble','Borde para que\nno caiga al vacío')],
-[('cane','Caña de azúcar','18','para empezar'),('sand','Arena / tierra','18','una por caña'),('water','Cubeta de agua','1','canal central'),('cobble','Cobble','1 stack','borde y piso'),('wood','Cofre','1','guardar cosecha')],
-'No rompas el bloque\nde abajo al cosechar.',side_grid=['C ~ C','C ~ C','C ~ C','S~S~S','#####'],side_caption='Corte de lado:\ncaña de 3 de alto\nsobre arena, pegada\nal agua. Cosecha los\n2 de arriba.')
+'Verde caña sobre arena · Azul agua al centro','CÓMO SE COSECHA',[('cane','Crece 3 de alto\njunto al agua'),('sand','Arena o tierra\nbajo cada caña'),('water','Un canal riega\nlas dos filas'),('wood','Cosecha dejando\n1 bloque abajo'),('cobble','Borde para que\nno caiga al vacío')],
+[('cane','Caña de azúcar','18','para empezar'),('sand','Arena / tierra','18','una por caña'),('water','Cubeta de agua','1','fuente al centro'),('cobble','Cobble','1 stack','borde y piso'),('wood','Cofre','1','guardar cosecha')],
+'No rompas el bloque\nde abajo al cosechar.',side_grid=['C   C','C   C','C   C','S ~ S','#####'],side_caption='Corte de lado:\ncaña de 3 de alto\nsobre arena y agua\na nivel de la arena.\nCosecha los 2 de arriba.')
 
 # Cultivos
 grid=[]
@@ -109,14 +109,14 @@ for r in range(9):
         elif c<4:row+='V'
         else:row+='W'
     grid.append(row)
-poster('granja_cultivos.png','GRANJA DE CULTIVOS','9×9 con agua al centro',grid,
+poster('granja_cultivos.png','GRANJA DE CULTIVOS','7×7 de cultivos, 9×9 con borde',grid,
 'Amarillo trigo · Verde cultivos · Azul agua','CÓMO FUNCIONA',[('water','El agua central\nriega 4 bloques'),('farmland','Tierra arada\ncon azada'),('wheat','Trigo, papa,\nzanahoria, etc.'),('wood','Luz para crecer\nde noche'),('cobble','Borde contra\ncaídas y mobs')],
-[('dirt','Tierra','48','para arar'),('water','Cubeta de agua','1','centro 9×9'),('wheat','Semillas / cultivos','48','según lo que siembres'),('wood','Antorchas','4','luz en esquinas'),('cobble','Cobble','1 stack','borde del cuadro')],
-'Una sola agua alcanza\npara todo el 9×9.',side_grid=['W V W','W~V~W','FFFFF','#####'],side_caption='Corte de lado:\ncultivos sobre tierra\narada, agua al centro\nriega 4 bloques para\ncada lado.')
+[('dirt','Tierra','48','para arar'),('water','Cubeta de agua','1','centro del 7×7'),('wheat','Semillas / cultivos','48','según lo que siembres'),('wood','Antorchas','4','luz en esquinas'),('cobble','Cobble','1 stack','borde del cuadro')],
+'Una sola agua alcanza\npara todo el 7×7.',side_grid=['W V W','F~F~F','#####'],side_caption='Corte de lado:\ncultivo de 1 de alto\nsobre tierra arada y\nagua a ese mismo nivel,\nal centro del 7×7.')
 
 # Cactus automática
 grid=['#########','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','#~~~~~~~#','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','####X####']
 poster('granja_cactus.png','GRANJA DE CACTUS','Automática: se cosecha sola',grid,
 'Verde cactus · Arena · Vidrio · Agua','CÓMO FUNCIONA',[('cactus','El cactus crece\nhacia arriba'),('glass','Vidrio o valla\nlo rompe al crecer'),('water','Cae al canal\ny corre al centro'),('hole','Salida a tolva\ny cofre'),('sand','Cada cactus va\nsobre arena')],
 [('cactus','Cactus','12','para empezar'),('sand','Arena','12','una por cactus'),('glass','Vidrio / vallas','12','brazos rompedores'),('water','Cubeta de agua','1','canal de recolección'),('cobble','Cobble','2 stacks','torre y bordes')],
-'Es para después:\nprimero mobs y spawners.',side_grid=[' G K ','   K ',' G K ','   K ','  S  ','~~~~~','  X  '],side_caption='Corte de lado:\nel vidrio rompe el\ncactus cuando crece,\ncae al agua y corre\na la tolva.')
+'Es para después:\nprimero mobs y spawners.',side_grid=[' G K ','   K ',' G K ','  S  ','~~~~~','  X  '],side_caption='Corte de lado:\nel vidrio rompe el\ncactus cuando crece,\ncae al agua y corre\na la tolva.')

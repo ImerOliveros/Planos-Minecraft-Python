@@ -19,4 +19,4 @@ Las imágenes se generan junto a los archivos `.py`. La granja de mobs genera `g
 
 ## Estado
 
-Las demás granjas ya traen corte de lado dibujado bloque por bloque. Los planos se seguirán revisando y perfeccionando: vistas más claras y materiales más exactos.
+Las demás granjas ya traen corte de lado dibujado bloque por bloque. Corrección: en caña y cultivos el agua va a nivel de la arena/tierra (no flotando), el cultivo es de 1 de alto en un 7×7 (9×9 con borde) y el cactus crece máximo 3. Los planos se seguirán revisando y perfeccionando.
