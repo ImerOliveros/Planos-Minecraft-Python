@@ -11,6 +11,7 @@ Los planos están pensados para **Skyblock** (isla en DiosesMC), pero la mayorí
 | Plano | Dificultad | Skyblock | Survival |
 |---|---|---|---|
 | Generador de cobble | Fácil | Esencial: es tu fuente de bloques | Opcional: la piedra sobra en cuevas |
+| Granja de árboles 7×7 | Fácil | Esencial: madera para cofres, carteles y las 56 trampillas de la granja de mobs | Opcional: hay árboles por todos lados |
 | Granja de cultivos 7×7 | Fácil | Comida e ingreso diario | Igual, funciona tal cual |
 | Granja de caña | Fácil | Ingreso tranquilo todos los días | Igual, funciona tal cual |
 
@@ -30,7 +31,7 @@ Los planos están pensados para **Skyblock** (isla en DiosesMC), pero la mayorí
 ## Archivos
 
 - `imagen_completa.py`: granja de mobs con vista desde arriba, corte de lado con la caída de 22 bloques numerada, trampillas en cada canal (56) y materiales.
-- `imagenes_demas_granjas.py`: generador de cobble, spawner de vacas, granja de caña, granja de cultivos y granja de cactus automática, cada una con vista desde arriba, corte de lado y materiales.
+- `imagenes_demas_granjas.py`: generador de cobble, granja de árboles, spawner de vacas, granja de caña, granja de cultivos y granja de cactus automática, cada una con vista desde arriba, corte de lado y materiales.
 
 ## Uso
 
@@ -44,4 +45,4 @@ Las imágenes se generan junto a los archivos `.py`. La granja de mobs genera `g
 
 ## Estado
 
-Las demás granjas ya traen corte de lado dibujado bloque por bloque. Corrección: en caña y cultivos el agua va a nivel de la arena/tierra (no flotando), el cultivo es de 1 de alto en un 7×7 (9×9 con borde) y el cactus crece máximo 3. Los planos se seguirán revisando, perfeccionando y agregando nuevos según el momento del juego.
+Las demás granjas ya traen corte de lado dibujado bloque por bloque. Corrección: en caña y cultivos el agua va a nivel de la arena/tierra (no flotando), el cultivo es de 1 de alto en un 7×7 (9×9 con borde) y el cactus crece máximo 3. Nuevo: granja de árboles 7×7 de tierra con borde 9×9 de cobble y 4 brotes, en el orden de inicio porque la madera se ocupa para cofres y para las 56 trampillas de la granja de mobs. Los planos se seguirán revisando, perfeccionando y agregando nuevos según el momento del juego.

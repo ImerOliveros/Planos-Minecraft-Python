@@ -11,7 +11,7 @@ def font(s,b=False):
 
 def block(d,x,y,s,kind,seed=0):
     r=random.Random(seed)
-    colors={'cobble':(116,116,116),'wall':(92,92,92),'water':(38,92,210),'lava':(235,92,18),'sand':(219,205,160),'dirt':(134,96,67),'farmland':(96,62,38),'cane':(105,190,72),'crop':(92,170,62),'wheat':(218,190,74),'cactus':(48,132,62),'glass':(180,225,235),'wood':(160,112,58),'spawner':(45,55,65),'hole':(8,8,10),'grass':(92,160,72),'stone':(128,128,128)}
+    colors={'cobble':(116,116,116),'wall':(92,92,92),'water':(38,92,210),'lava':(235,92,18),'sand':(219,205,160),'dirt':(134,96,67),'farmland':(96,62,38),'cane':(105,190,72),'crop':(92,170,62),'wheat':(218,190,74),'cactus':(48,132,62),'glass':(180,225,235),'wood':(160,112,58),'spawner':(45,55,65),'hole':(8,8,10),'grass':(92,160,72),'stone':(128,128,128),'sapling':(134,96,67),'leaves':(52,122,52),'log':(104,78,46)}
     base=colors.get(kind,(150,150,150)); d.rectangle([x,y,x+s-1,y+s-1],fill=base,outline=(42,42,46),width=2)
     if kind in ('cobble','wall','stone'):
         for a,b,c,e in [(2,2,15,11),(17,2,29,12),(4,14,17,25),(19,15,30,27)]:
@@ -35,6 +35,17 @@ def block(d,x,y,s,kind,seed=0):
     elif kind=='glass': d.line([x+5,y+s-6,x+s-8,y+5],fill=(240,255,255),width=3)
     elif kind=='wood':
         for i in range(1,4):d.line([x+i*s//4,y,x+i*s//4,y+s],fill=(92,58,28),width=2)
+    elif kind=='sapling':
+        d.line([x+s//2,y+s-6,x+s//2,y+s//2],fill=(92,58,28),width=4)
+        for dx,dy in [(-9,-4),(0,-11),(9,-4),(-6,3),(6,3)]:
+            d.ellipse([x+s//2+dx-7,y+s//2+dy-7,x+s//2+dx+7,y+s//2+dy+7],fill=(72,170,72),outline=(38,105,38),width=2)
+    elif kind=='leaves':
+        for i in range(14):
+            ex=x+3+r.randrange(max(2,s-12)); ey=y+3+r.randrange(max(2,s-12))
+            d.ellipse([ex,ey,ex+9,ey+9],fill=r.choice([(38,105,38),(72,160,72),(52,130,52)]))
+    elif kind=='log':
+        for i in range(1,4):d.line([x+i*s//4,y,x+i*s//4,y+s],fill=(70,50,28),width=3)
+        d.rectangle([x+4,y+4,x+s-5,y+s-5],outline=(70,50,28),width=2)
 
 def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,note,side_grid=None,side_caption=''):
     W,H=1500,980; img=Image.new('RGB',(W,H),(24,28,34)); d=ImageDraw.Draw(img,'RGBA'); rng=random.Random(4)
@@ -45,7 +56,7 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
     rows=len(grid); cols=max(len(r) for r in grid); tile=min(58,600//cols,600//rows); gw,gh=cols*tile,rows*tile; x0=55+(620-gw)//2; y0=205+(600-gh)//2
     d.rounded_rectangle([35,145,700,875],radius=18,fill=(13,17,22),outline=(90,105,120),width=3)
     d.text((55,160),'VISTA DESDE ARRIBA',font=font(27,True),fill=(255,255,255))
-    mp={'#':'wall','P':'cobble','~':'water','L':'lava','S':'sand','D':'dirt','F':'farmland','C':'cane','V':'crop','W':'wheat','K':'cactus','G':'glass','M':'wood','@':'spawner','X':'hole','.':'grass'}
+    mp={'#':'wall','P':'cobble','~':'water','L':'lava','S':'sand','D':'dirt','F':'farmland','C':'cane','V':'crop','W':'wheat','K':'cactus','G':'glass','M':'wood','@':'spawner','X':'hole','.':'grass','T':'sapling','H':'leaves','O':'log'}
     for r,row in enumerate(grid):
         for c,ch in enumerate(row): block(d,x0+c*tile,y0+r*tile,tile,mp.get(ch,'stone'),r*31+c)
     d.rounded_rectangle([55,818,680,862],radius=10,fill=(35,45,58)); d.text((72,829),legend,font=font(19),fill=(235,240,245))
@@ -82,6 +93,13 @@ poster('generador_cobble.png','GENERADOR DE COBBLE','Inicio · Fácil · Skybloc
 'CÓMO FUNCIONA',[('water','El agua corre\npor su canal'),('lava','La lava baja\npor el otro lado'),('cobble','Se forma cobble\nen el centro'),('wood','Picas desde el\npunto seguro'),('hole','No te pongas\nsobre la lava')],
 [('cobble','Cobble','1 stack','para la estructura'),('water','Cubeta de agua','1','fuente del canal'),('lava','Cubeta de lava','1','la de tu granja'),('wood','Carteles / losas','4','separan los flujos'),('stone','Pico','1','mejor con Eficiencia')],
 'Primero asegura el agua.\nLa lava va al final.',side_grid=['#~PL#','#~PL#','#~PL#','#####'],side_caption='Corte de lado:\nagua | cobble | lava.\nPicas el cobble del\ncentro y se vuelve\na formar.')
+
+# Granja de árboles
+grid=['#########','#DDDDDDD#','#DTDDDTD#','#DDDDDDD#','#DDDDDDD#','#DDDDDDD#','#DTDDDTD#','#DDDDDDD#','#########']
+poster('granja_arboles.png','GRANJA DE ÁRBOLES','Inicio · Fácil · Skyblock esencial / Survival opcional',grid,
+'Café tierra · Verde brote · Gris borde cobble','CÓMO SE COSECHA',[('sapling','Planta el brote\nsobre tierra'),('leaves','Deja espacio libre\narriba, sin techo'),('log','Corta todo\nel tronco'),('leaves','Las hojas caen solas:\nbrotes y manzanas'),('wood','Madera para cofres\ny trampillas')],
+[('dirt','Tierra','49','plataforma 7×7'),('sapling','Brotes','4','uno en cada cuadro'),('cobble','Cobble','32','borde 9×9'),('wood','Antorchas','4','luz en esquinas'),('log','Hacha','1','para talar')],
+'Guarda siempre 1 brote\nde repuesto en un cofre.',side_grid=[' HHH ','HHHHH','HHOHH','  O  ','  O  ','##D##'],side_caption='Corte de lado:\ntronco sobre tierra,\nhojas arriba y borde\nde cobble al mismo\nnivel de la tierra.')
 
 # Spawner de vacas
 grid=['###########','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','#~~~XXX~~~#','#~~~X@X~~~#','#~~~XXX~~~#','#PPP~~~PPP#','#PPP~~~PPP#','#PPP~~~PPP#','###########']
