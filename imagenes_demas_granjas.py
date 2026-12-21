@@ -11,7 +11,7 @@ def font(s,b=False):
 
 def block(d,x,y,s,kind,seed=0):
     r=random.Random(seed)
-    colors={'cobble':(116,116,116),'wall':(92,92,92),'water':(38,92,210),'lava':(235,92,18),'sand':(219,205,160),'dirt':(134,96,67),'farmland':(96,62,38),'cane':(105,190,72),'crop':(92,170,62),'wheat':(218,190,74),'cactus':(48,132,62),'glass':(180,225,235),'wood':(160,112,58),'spawner':(45,55,65),'hole':(8,8,10),'grass':(92,160,72),'stone':(128,128,128),'sapling':(134,96,67),'leaves':(52,122,52),'log':(104,78,46)}
+    colors={'cobble':(116,116,116),'wall':(92,92,92),'water':(38,92,210),'lava':(235,92,18),'sand':(219,205,160),'dirt':(134,96,67),'farmland':(96,62,38),'cane':(105,190,72),'crop':(92,170,62),'wheat':(218,190,74),'cactus':(48,132,62),'glass':(180,225,235),'wood':(160,112,58),'spawner':(45,55,65),'hole':(8,8,10),'grass':(92,160,72),'stone':(128,128,128),'sapling':(134,96,67),'leaves':(52,122,52),'log':(104,78,46),'fence':(160,112,58),'egg':(240,235,220),'chicken':(245,245,245)}
     base=colors.get(kind,(150,150,150)); d.rectangle([x,y,x+s-1,y+s-1],fill=base,outline=(42,42,46),width=2)
     if kind in ('cobble','wall','stone'):
         for a,b,c,e in [(2,2,15,11),(17,2,29,12),(4,14,17,25),(19,15,30,27)]:
@@ -35,6 +35,19 @@ def block(d,x,y,s,kind,seed=0):
     elif kind=='glass': d.line([x+5,y+s-6,x+s-8,y+5],fill=(240,255,255),width=3)
     elif kind=='wood':
         for i in range(1,4):d.line([x+i*s//4,y,x+i*s//4,y+s],fill=(92,58,28),width=2)
+    elif kind=='fence':
+        d.rectangle([x,y,x+s-1,y+s-1],fill=(70,52,34))
+        for xx in (x+s//5,x+3*s//5): d.rectangle([xx,y+3,xx+s//5,y+s-4],fill=(176,126,66),outline=(92,58,28),width=2)
+        d.rectangle([x+2,y+s//3,x+s-3,y+s//3+5],fill=(176,126,66),outline=(92,58,28),width=2)
+    elif kind=='egg':
+        d.rectangle([x,y,x+s-1,y+s-1],fill=(92,160,72))
+        d.ellipse([x+s//3,y+s//5,x+2*s//3,y+4*s//5],fill=(248,242,225),outline=(190,175,150),width=2)
+    elif kind=='chicken':
+        d.rectangle([x,y,x+s-1,y+s-1],fill=(92,160,72))
+        d.ellipse([x+6,y+s//3,x+s-7,y+4*s//5],fill=(250,250,250),outline=(170,170,170),width=2)
+        d.ellipse([x+s//2-6,y+5,x+s//2+7,y+s//3+4],fill=(250,250,250),outline=(170,170,170),width=2)
+        d.polygon([(x+s//2+6,y+s//4),(x+s-4,y+s//4+4),(x+s//2+6,y+s//4+8)],fill=(245,160,40))
+        d.ellipse([x+s//2+1,y+s//5,x+s//2+5,y+s//5+4],fill=(20,20,20))
     elif kind=='sapling':
         d.line([x+s//2,y+s-6,x+s//2,y+s//2],fill=(92,58,28),width=4)
         for dx,dy in [(-9,-4),(0,-11),(9,-4),(-6,3),(6,3)]:
@@ -56,7 +69,7 @@ def poster(filename,title,subtitle,grid,legend,side_title,side_lines,materials,n
     rows=len(grid); cols=max(len(r) for r in grid); tile=min(58,600//cols,600//rows); gw,gh=cols*tile,rows*tile; x0=55+(620-gw)//2; y0=205+(600-gh)//2
     d.rounded_rectangle([35,145,700,875],radius=18,fill=(13,17,22),outline=(90,105,120),width=3)
     d.text((55,160),'VISTA DESDE ARRIBA',font=font(27,True),fill=(255,255,255))
-    mp={'#':'wall','P':'cobble','~':'water','L':'lava','S':'sand','D':'dirt','F':'farmland','C':'cane','V':'crop','W':'wheat','K':'cactus','G':'glass','M':'wood','@':'spawner','X':'hole','.':'grass','T':'sapling','H':'leaves','O':'log'}
+    mp={'#':'wall','P':'cobble','~':'water','L':'lava','S':'sand','D':'dirt','F':'farmland','C':'cane','V':'crop','W':'wheat','K':'cactus','G':'glass','M':'wood','@':'spawner','X':'hole','.':'grass','T':'sapling','H':'leaves','O':'log','=':'fence','E':'egg','N':'chicken'}
     for r,row in enumerate(grid):
         for c,ch in enumerate(row): block(d,x0+c*tile,y0+r*tile,tile,mp.get(ch,'stone'),r*31+c)
     d.rounded_rectangle([55,818,680,862],radius=10,fill=(35,45,58)); d.text((72,829),legend,font=font(19),fill=(235,240,245))
@@ -131,6 +144,13 @@ poster('granja_cultivos.png','GRANJA DE CULTIVOS','Inicio · Fácil · Skyblock 
 'Amarillo trigo · Verde cultivos · Azul agua','CÓMO FUNCIONA',[('water','El agua central\nriega 4 bloques'),('farmland','Tierra arada\ncon azada'),('wheat','Trigo, papa,\nzanahoria, etc.'),('wood','Luz para crecer\nde noche'),('cobble','Borde contra\ncaídas y mobs')],
 [('dirt','Tierra','48','para arar'),('water','Cubeta de agua','1','centro del 7×7'),('wheat','Semillas / cultivos','48','según lo que siembres'),('wood','Antorchas','4','luz en esquinas'),('cobble','Cobble','1 stack','borde del cuadro')],
 'Una sola agua alcanza\npara todo el 7×7.',side_grid=['W V W','F~F~F','#####'],side_caption='Corte de lado:\ncultivo de 1 de alto\nsobre tierra arada y\nagua a ese mismo nivel,\nal centro del 7×7.')
+
+# Granja de gallinas (huevos, sin tolva)
+grid=['=======','=.....=','=.N.N.=','=..E..=','=.N.N.=','=.....=','===M===']
+poster('granja_gallinas.png','GRANJA DE GALLINAS','Inicio · Fácil · Skyblock y Survival · Sin tolva',grid,
+'Valla alrededor · Pasto adentro · Gallinas y huevo al centro','CÓMO FUNCIONA',[('chicken','Las gallinas ponen\nhuevos solas'),('egg','Recoge los huevos\na mano del corral'),('wheat','Críalas con semillas\nde tu granja'),('fence','Valla de 1 de alto:\nno se salen'),('wood','Cofre afuera para\nguardar huevos')],
+[('fence','Vallas','23','corral 7×7'),('wood','Puerta de valla','1','entrada del corral'),('grass','Tierra con pasto','25','piso 5×5 de adentro'),('wheat','Semillas','1 stack','para criarlas'),('wood','Antorchas y cofre','4 + 1','luz y guardado')],
+'No gastes tu única tolva\naquí: va en la de mobs.',side_grid=[' N N ','=   =','.....','#####'],side_caption='Corte de lado:\nvalla de 1 bloque,\ngallinas sobre pasto\ny puerta de valla\npara entrar.')
 
 # Cactus automática
 grid=['#########','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','#~~~~~~~#','#SKSKSKS#','#G.G.G.G#','#SKSKSKS#','####X####']
