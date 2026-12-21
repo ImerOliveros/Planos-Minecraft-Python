@@ -119,9 +119,9 @@ items=[
  ('cobble','Cobble total','758 bloques','11 stacks + 54'),
  ('slab','Losas del techo','324 losas','salen de 162 cobble'),
  ('water','Cubetas de agua','8 fuentes','para los canales'),
- ('trap','Trampillas','56','14 por plataforma'),
+ ('trap','Trampillas','56 · 42 troncos','14 por plataforma · 168 tablas'),
  ('hopper','Tolva','1','la que ya tienes'),
- ('chest','Cofre','1','para el botín'),
+ ('chest','Cofre','1 · 2 troncos','para el botín'),
 ]
 y=225
 for kind,name,qty,note in items:
@@ -141,7 +141,7 @@ for kind,name,qty,note in items:
     d.text((1270,y+56),note,font=font(18),fill=(95,95,95))
     y+=94
 d.rounded_rectangle([1185,800,1535,858],radius=12,fill=(255,225,150),outline=(190,140,40),width=2)
-d.text((1202,808),'Lleva 12 stacks de cobble\ny te sobra para el cuarto.',font=font(21,True),fill=(80,55,10),spacing=4)
+d.text((1202,808),'12 stacks de cobble y\n44 troncos de madera.',font=font(21,True),fill=(80,55,10),spacing=4)
 d.text((55,990),'Hecho con Python + Pillow desde los datos de tu plano.py',font=font(22),fill=(165,175,190))
 img.save('granja_mobs.png')
 print('Imagen guardada: granja_mobs.png')
